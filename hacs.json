@@ -1,5 +1,6 @@
 {
-    "name": "Energy Gauge Bundle Card",
-    "render_readme": true,
-    "filename": "energy-gauge-bundle-card.js"
+  "name": "Energy Gauge Bundle Card",
+  "render_readme": true,
+  "homeassistant": "2025.10.0",
+  "filename": "energy-gauge-bundle-card.js"
 }

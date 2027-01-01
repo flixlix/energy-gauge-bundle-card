@@ -1,136 +1,113 @@
 # Energy Gauge Bundle Card
 
-![GitHub release (latest by date)](https://img.shields.io/github/v/release/flixlix/energy-gauge-bundle-card?style=flat-square)
-[![ko-fi support](https://img.shields.io/badge/support-me-ff5e5b?style=flat-square&logo=ko-fi)](https://ko-fi.com/flixlix)
-![GitHub total downloads](https://img.shields.io/github/downloads/flixlix/energy-gauge-bundle-card/total?style=flat-square)
-![commit_activity](https://img.shields.io/github/commit-activity/y/flixlix/energy-gauge-bundle-card?color=brightgreen&label=Commits&style=flat-square)
+> [!TIP]
+> **Canonical docs: [cards.flixlix.com/energy-gauge-bundle-card](https://cards.flixlix.com/energy-gauge-bundle-card).** Installation, every option and copy-paste examples live there. This README is the offline copy.
 
-![Hero Image](https://github.com/flixlix/energy-gauge-bundle-card/assets/61006057/f18357b2-e42e-4a98-b429-ad44f18399ab)
+![Energy Gauge Bundle Card](https://github.com/flixlix/energy-gauge-bundle-card/assets/61006057/f18357b2-e42e-4a98-b429-ad44f18399ab)
 
-## Goal
+A gauge for Home Assistant that shows, over the period selected on your dashboard:
 
-This card aims to offer a customizable gauge visualization for Home Assistant that displays various types of information, such as "autarky" or "self-consumption". If you have a new idea on a new `gauge type` feel free to submit a Feature Request, explaining the new type, or even better, a Pull Request, implementing this type.
+- **Autarky** — the share of your home's consumption that did not come from the grid
+- **Self-consumption** — the share of your solar production that was not exported
 
-> What's the difference from this card to the official Gauge Card?
-
-Compared to the original Gauge Card, the main advantages of this card are its customizability and the ability to sync with the energy date selection, ensuring dynamic information updates over different periods of time. Most important of all, this card shows different types of information, that are otherwise simply not accessible from the official cards.
-
-## Recommendation
-
-If you would like to customize the Energy period selector and its dates, I recommend using this card: [Energy Period Selector Plus](https://github.com/flixlix/energy-period-selector-plus)
+It takes the grid, solar and battery sources from your Energy dashboard, so there are no entities to set up. It follows Home Assistant's energy date selection and [Energy Period Selector Plus](https://cards.flixlix.com/energy-period-selector-plus), and shows today on a dashboard without one.
 
 ## Installation
 
-### HACS (recommended)
+Needs Home Assistant 2025.10 or newer, and an Energy dashboard with the grid and solar panels or a battery.
 
-This card is not direclty available in [HACS](https://hacs.xyz/) (Home Assistant Community Store), but can be added using "Custom Repositories".
-_HACS is a third party community store and is not included in Home Assistant out of the box._
-To install this:
+### Marketplace or HACS (from its link)
 
-- Go to HACS
-- Click on `Frontend`
-- Click on the overflow Menu (three vertical dots)
-- Click on `Custom Repositories`
-- Type this URL [https://github.com/flixlix/energy-gauge-bundle-card](https://github.com/flixlix/energy-gauge-bundle-card)
-- In "Category", select `lovelace`
-- Install via UI
+This card is **not yet in the default catalog**: install it from its link. The button opens it in your Home Assistant, in the Marketplace on 2026.11 and newer or in HACS before that.
 
-<details>  <summary>Manual Install</summary>
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=flixlix&repository=energy-gauge-bundle-card&category=plugin)
 
-1. Download and copy `energy-gauge-bundle-card.js` from the [latest release](https://github.com/flixlix/energy-gauge-bundle-card/releases/latest) into your `config/www` directory.
+**Marketplace (Home Assistant 2026.11 and newer):** go to **Settings → Marketplace**, select **Add from link**, enter `https://github.com/flixlix/energy-gauge-bundle-card`, then open **Energy Gauge Bundle Card** and select **Install**.
 
-2. Add the resource reference as decribed below.
+**HACS (Home Assistant 2026.10 and older):**
 
-### Add resource reference
+1. In Home Assistant, open **HACS**.
+2. Click the **⋮** menu in the top-right → **Custom repositories**.
+3. Add the repository URL `https://github.com/flixlix/energy-gauge-bundle-card` with category **Dashboard**, then click **Add**.
+4. Search for **Energy Gauge Bundle Card** in HACS and click **Download**.
+5. Reload the dashboard / clear browser cache.
 
-If you configure Dashboards via YAML, add a reference to `energy-gauge-bundle-card.js` inside your `configuration.yaml`:
+<details>
+<summary>Manual install</summary>
+
+1. Download `energy-gauge-bundle-card.js` from the [latest release](https://github.com/flixlix/energy-gauge-bundle-card/releases/latest) and copy it into your `config/www/` directory.
+2. Add the resource in **Settings → Dashboards → ⋮ → Resources**:
+   - URL: `/local/energy-gauge-bundle-card.js`
+   - Type: **JavaScript Module**
+3. Reload the dashboard / clear browser cache.
+
+If you configure resources via YAML instead, add to `configuration.yaml`:
 
 ```yaml
-resources:
-  - url: /local/energy-gauge-bundle-card.js
-    type: module
+lovelace:
+  resources:
+    - url: /local/energy-gauge-bundle-card.js
+      type: module
 ```
 
-Else, if you prefer the graphical editor, use the menu to add the resource:
-
-1. Make sure, advanced mode is enabled in your user profile (click on your user name to get there)
-2. Navigate to Settings -> Dashboards
-3. Click three dot icon
-4. Select Resources
-5. Hit (+ ADD RESOURCE) icon
-6. Enter URL `/local/energy-gauge-bundle-card.js` and select type "JavaScript Module".
-   (Use `/hacsfiles/energy-gauge-bundle-card/energy-gauge-bundle-card.js` and select "JavaScript Module" for HACS install if HACS didn't do it already)
- 
 </details>
-   
-## Using the card
 
-To configure this card, only the type is required, making it very easy to get started.
+## Configuration
 
-🥳 This card also features a built-in ui editor, making it even easier to configure the card. 🥳
-
-
-### Options
-
-#### Card options
-
-| Name                | Type      |   Default    | Description                                                                                                                                                                  |
-|---------------------| --------- |:------------:|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| type                | `string`  | **required** | `custom:energy-gauge-bundle-card`. |
-| title               | `string`  | undefined    | The title of the card. |
-| entity     | `string`  | undefined | Any entity in your HA. Note that this will only be used for to open the more info dialog on a tap. |
-| clickable | `boolean` | false | If set to `true`, the card will be clickable and open the more info dialog on a tap. |
-| min | `number` | 0 | The minimum value of the gauge. |
-| max | `number` | 100 | The maximum value of the gauge. |
-| unit_of_measurement | `string` | undefined | The unit of measurement of the gauge. |
-| needle | `boolean` | false | If set to `true`, a needle will be displayed. |
-| severity | `object` | undefined | An object containing the severity levels of the gauge. Check [Severity Configuration](#severity) for more info. |
-| decimals | `number` | 1 | The number of decimals to display. |
-| name | `string` | undefined | The name of the gauge. Will be displayed below the value. |
-| tooltip | `string` | auto | The text for thetooltip of the gauge. Will be displayed on hover. |
-| show | `object` | undefined | An object containing the configuration for the gauge. Check [Show Configuration](#show) for more info. |
-
-#### Severity
-
-| Name                | Type      |   Default    | Description                                                                                                                                                                  |
-|---------------------| --------- |:------------:|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| red                 | `number`  | undefined    | The value at which the gauge will be red. |
-| yellow              | `number`  | undefined    | The value at which the gauge will be yellow. |
-| green               | `number`  | undefined    | The value at which the gauge will be green. |
-| normal              | `number`  | undefined    | The value at which the gauge will be normal. |
-
-#### Show
-
-| Name                | Type      |   Default    | Description                                                                                                                                                                  |
-|---------------------| --------- |:------------:|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| name               | `boolean` | true         | If set to `true`, the name will be displayed. |
-| tooltip            | `boolean` | true         | If set to `true`, the tooltip and the icon for the tooltip will be displayed. |
-
-
-
-### Example Configurations
-
-<img width="1322" alt="Basic Configuration" src="https://github.com/flixlix/energy-gauge-bundle-card/assets/61006057/1fabb3c5-75bd-4255-8d7c-df1681f8c2f5">
+Only the type is required, and the card has a visual editor.
 
 ```yaml
 type: custom:energy-gauge-bundle-card
 ```
-<hr/>
-<img width="1322" alt="Self Consumption Without Severity (All Values at Max)" src="https://github.com/flixlix/energy-gauge-bundle-card/assets/61006057/1d5b0dc7-76a0-464d-ae26-6e06715a9f92">
+
+| Option                | Type    | Default                                      | Description                                                                                                                                                         |
+| --------------------- | ------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gauge_type`          | string  | `autarky`                                    | What to show: `autarky`, the share of home consumption that did not come from the grid, or `self_consumption`, the share of solar production that was not exported. |
+| `title`               | string  | —                                            | Card title.                                                                                                                                                         |
+| `needle`              | boolean | true for autarky, false for self_consumption | A needle over the coloured thresholds, or a bar in the colour of the threshold reached.                                                                             |
+| `min`                 | number  | `0`                                          | Start of the scale.                                                                                                                                                 |
+| `max`                 | number  | `100`                                        | End of the scale.                                                                                                                                                   |
+| `decimals`            | number  | `1`                                          | Most decimals shown.                                                                                                                                                |
+| `unit_of_measurement` | string  | `%`                                          | Unit after the value.                                                                                                                                               |
+| `collection_key`      | string  | —                                            | The energy date picker to follow, when it isn't the dashboard's own. Same value as on the picker, for example `energy_second_home`.                                 |
+
+### Name, tooltip and tap
+
+| Option         | Type    | Default                      | Description                                                          |
+| -------------- | ------- | ---------------------------- | -------------------------------------------------------------------- |
+| `name`         | string  | the gauge type, translated   | Text under the gauge.                                                |
+| `tooltip`      | string  | Home Assistant's explanation | Text shown when hovering the info icon.                              |
+| `show.name`    | boolean | `true`                       | Show the name.                                                       |
+| `show.tooltip` | boolean | `true`                       | Show the info icon and its tooltip.                                  |
+| `entity`       | string  | —                            | Entity whose details open on a tap. The gauge never reads its value. |
+| `clickable`    | boolean | `false`                      | Open the details of `entity` on a tap.                               |
+
+### Colour thresholds
+
+The value from which each colour applies. Setting `severity` replaces all the defaults.
+
+| Option            | Type   | Default | Description                                                                                |
+| ----------------- | ------ | ------- | ------------------------------------------------------------------------------------------ |
+| `severity.green`  | number | `70`    | Green from this value.                                                                     |
+| `severity.yellow` | number | `30`    | Yellow from this value.                                                                    |
+| `severity.red`    | number | `0`     | Red from this value.                                                                       |
+| `severity.normal` | number | —       | The theme's info colour from this value. It is also the colour below the lowest threshold. |
+
+### Example
 
 ```yaml
 type: custom:energy-gauge-bundle-card
 gauge_type: self_consumption
 needle: true
-min: 0
-max: 100
-decimals: 1
+decimals: 0
 show:
-  name: true
   tooltip: false
 severity:
-  green: 100
-  yellow: 100
-  red: 100
+  green: 80
+  yellow: 50
+  red: 0
 ```
 
+## License
+
+This card is released under the [MIT License](LICENSE).
