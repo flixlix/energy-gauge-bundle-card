@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a bug
+    url: https://github.com/flixlix/flixlix-cards/issues/new?template=bug-report.yaml
+    about: The card is developed in the flixlix-cards repository. Please report bugs there.
+  - name: Request a feature
+    url: https://github.com/flixlix/flixlix-cards/issues/new?template=feature-request.yaml
+    about: Suggest an idea in the flixlix-cards repository.
